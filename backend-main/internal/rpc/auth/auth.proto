@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package rpc;
+
+option go_package = "/auth";
+
+message CreateSessionRequest{
+    int64    user_id         = 1;
+    string   name            = 2;
+    string   role            = 3;
+    int64    ttl             = 4;  
+}
+
+message CreateSessionResponse{
+  string    status          = 1;
+  int64     status_code     = 2;
+  string    token           = 3;
+}
+
+message AuthGetSessionRequest {
+  string token              = 1;
+  string Method             = 2;
+  string URI                = 3;
+}
+
+message AuthGetSessionResponse {
+  int64    status_code      = 1;
+  string   status           = 2;
+  int64    user_id          = 3;
+  string   name             = 4;
+  string   role             = 5;
+  uint64   ttl              = 6;
+  bool     Access           = 7;
+}
+
+message DeleteSessionRequest{
+    string   token           = 1;
+}
+
+message DeleteSessionResponse{
+    int64    status_code      = 1;
+    string   status           = 2;
+}
+
+service Auth{
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse){}
+  rpc GetSession(AuthGetSessionRequest) returns (AuthGetSessionResponse) {}
+  rpc UpdateSession(CreateSessionRequest) returns (CreateSessionResponse) {}
+  rpc DeleteSession(DeleteSessionRequest) returns (DeleteSessionResponse) {}
+}
